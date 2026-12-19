@@ -1,0 +1,36 @@
+{
+	"schemaVersion": 1,
+	"id": "stardust",
+	"version": "${version}",
+	"name": "Stardust - Better Experience",
+	"description": "Makes experience feel alive. Picked up experience flies into your experience bar, which fills as each orb lands, with a rising melody and a burst on level up. Two looks: classic vanilla orbs or glowing comets with trails. Any color you like: vanilla, by value, a single color, a gradient or a rainbow, with a full color picker and hex codes, for the orbs, the bar and the level number. In the enchanting table and anvil spent levels fly into the item, Mending pulls experience into your gear, and on death it scatters from the bar. Client-side, works on any server. Settings: Mod Menu or /stardust. By Wonkevich.",
+	"authors": [
+		"Wonkevich"
+	],
+	"contact": {
+		"homepage": "https://twitch.tv/wonkevich"
+	},
+	"license": "LGPL-3.0-only",
+	"icon": "assets/stardust/icon.png",
+	"environment": "client",
+	"entrypoints": {
+		"client": [
+			"dev.wonkevich.stardust.fabric.StardustFabric"
+		],
+		"modmenu": [
+			"dev.wonkevich.stardust.compat.StardustModMenu"
+		]
+	},
+	"mixins": [
+		"stardust.mixins.json"
+	],
+	"depends": {
+		"fabricloader": ">=0.19.3",
+		"minecraft": "~26.3",
+		"java": ">=25",
+		"fabric-api": "*"
+	},
+	"suggests": {
+		"modmenu": "*"
+	}
+}

@@ -1,0 +1,10 @@
+// Дополнения Stardust к сборке из MDK Forge: имя файла и миксины. Лицензия лежит в ресурсах мода.
+base {
+	archivesName = 'stardust-forge'
+}
+
+jar {
+	manifest {
+		attributes 'MixinConfigs': 'stardust.mixins.json'
+	}
+}
