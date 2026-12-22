@@ -17,6 +17,12 @@ import dev.wonkevich.stardust.compat.Compat;
  */
 public final class CometGeometry {
 	private static final int DISK_SEGMENTS = 12;
+	/** Половина круга. */
+	private static final int CAP_SEGMENTS = DISK_SEGMENTS / 2;
+	/** Синус угла между хвостом и взглядом, ниже которого лента гаснет: сбоку от неё видна одна кромка. */
+	private static final float EDGE_ON = 0.35f;
+	/** На сколько точек в обе стороны смотрим, когда ищем сгиб хвоста. */
+	private static final int BEND_SPAN = 3;
 	private static final float[] COS = new float[DISK_SEGMENTS + 1];
 	private static final float[] SIN = new float[DISK_SEGMENTS + 1];
 	private static final int MAX_POINTS = (Comets.MAX_HISTORY - 1) * 3 + 1;
@@ -184,10 +190,19 @@ public final class CometGeometry {
 		}
 
 		float[] p = pulled;
+		float lastX = 0;
+		float lastY = 0;
+		float lastZ = 0;
 
 		for (int i = 0; i < n; i++) {
 			int a = Math.max(0, i - 1);
 			int b = Math.min(n - 1, i + 1);
+
+			// Голова только что вышла из прошлой точки: по двум слипшимся точкам направления не узнать
+			while (b < n - 1 && distSq(p, a, b) < 1e-4f) {
+				b++;
+			}
+
 			float dx = p[b * 3] - p[a * 3];
 			float dy = p[b * 3 + 1] - p[a * 3 + 1];
 			float dz = p[b * 3 + 2] - p[a * 3 + 2];
@@ -199,24 +214,44 @@ public final class CometGeometry {
 			float sy = dz * vx - dx * vz;
 			float sz = dx * vy - dy * vx;
 			float len = (float) Math.sqrt(sx * sx + sy * sy + sz * sz);
-			float w = width * wf[i] + width * 0.05f;
+			// Сужаем плавно, по соседям: один узкий узел среди широких сам дал бы два острых угла
+			float bend = 0;
 
-			if (len < 1e-6f) {
-				side[i * 3] = 0;
-				side[i * 3 + 1] = w;
-				side[i * 3 + 2] = 0;
-			} else {
-				side[i * 3] = sx / len * w;
-				side[i * 3 + 1] = sy / len * w;
-				side[i * 3 + 2] = sz / len * w;
+			for (int k = -BEND_SPAN; k <= BEND_SPAN; k++) {
+				bend += bend(p, Math.max(0, Math.min(n - 1, i + k)), n);
 			}
 
-			alpha[i] = alphaMul * af[i];
+			bend /= BEND_SPAN * 2 + 1;
+			bend *= bend;
+			float w = (width * wf[i] + width * 0.05f) * bend;
+			float full = (float) Math.sqrt((dx * dx + dy * dy + dz * dz) * (vx * vx + vy * vy + vz * vz));
+			float sin = full < 1e-9f ? 0f : len / full;
+
+			if (len < 1e-6f) {
+				sx = lastX;
+				sy = lastY;
+				sz = lastZ;
+			} else {
+				// На крутом повороте бок не перекидываем на другую сторону, иначе лента перекрутится
+				float k = (sx * lastX + sy * lastY + sz * lastZ < 0 ? -1f : 1f) / len;
+				sx *= k;
+				sy *= k;
+				sz *= k;
+				lastX = sx;
+				lastY = sy;
+				lastZ = sz;
+			}
+
+			side[i * 3] = sx * w;
+			side[i * 3 + 1] = sy * w;
+			side[i * 3 + 2] = sz * w;
+			alpha[i] = alphaMul * af[i] * bend * Math.min(1f, sin / EDGE_ON);
 		}
 
 		int r = (rgb >> 16) & 255;
 		int g = (rgb >> 8) & 255;
 		int b = rgb & 255;
+		cap(pose, vc, n, r, g, b, alpha255(alpha[0]));
 
 		for (int i = 0; i < n - 1; i++) {
 			int a0 = alpha255(alpha[i]);
@@ -240,6 +275,88 @@ public final class CometGeometry {
 					p[j3] + side[j3], p[j3 + 1] + side[j3 + 1], p[j3 + 2] + side[j3 + 2], 0,
 					p[j3], p[j3 + 1], p[j3 + 2], a1);
 		}
+	}
+
+	/** 1 на ровном хвосте; меньше там, где он резко сложился пополам: широкая лента торчала бы на сгибе углами. */
+	private static float bend(float[] p, int i, int n) {
+		int a = Math.max(0, i - BEND_SPAN) * 3;
+		int b = Math.min(n - 1, i + BEND_SPAN) * 3;
+		int c = i * 3;
+		float ax = p[c] - p[a];
+		float ay = p[c + 1] - p[a + 1];
+		float az = p[c + 2] - p[a + 2];
+		float bx = p[b] - p[c];
+		float by = p[b + 1] - p[c + 1];
+		float bz = p[b + 2] - p[c + 2];
+		float len = (float) Math.sqrt((ax * ax + ay * ay + az * az) * (bx * bx + by * by + bz * bz));
+
+		if (len < 1e-6f) {
+			return 1f;
+		}
+
+		float cos = (ax * bx + ay * by + az * bz) / len;
+		return Math.min(1f, Math.max(0f, 1f + 1.4f * cos));
+	}
+
+	/** Полукруг спереди ленты: без него она начиналась бы у головы ровным срезом. */
+	private static void cap(PoseStack.Pose pose, VertexConsumer vc, int n, int r, int g, int b, int a) {
+		if (a == 0) {
+			return;
+		}
+
+		float x = pulled[0];
+		float y = pulled[1];
+		float z = pulled[2];
+		float vx = camX - x;
+		float vy = camY - y;
+		float vz = camZ - z;
+		float len = (float) Math.sqrt(vx * vx + vy * vy + vz * vz);
+
+		if (len < 1e-4f) {
+			return;
+		}
+
+		float sx = side[0];
+		float sy = side[1];
+		float sz = side[2];
+		// Вперёд по ходу кометы, поперёк бока и взгляда; длина та же, что у бока
+		float fx = (sy * vz - sz * vy) / len;
+		float fy = (sz * vx - sx * vz) / len;
+		float fz = (sx * vy - sy * vx) / len;
+		int far = 1;
+
+		while (far < n - 1 && distSq(pulled, 0, far) < 1e-4f) {
+			far++;
+		}
+
+		if (fx * (x - pulled[far * 3]) + fy * (y - pulled[far * 3 + 1]) + fz * (z - pulled[far * 3 + 2]) < 0) {
+			fx = -fx;
+			fy = -fy;
+			fz = -fz;
+		}
+
+		float px = x + sx;
+		float py = y + sy;
+		float pz = z + sz;
+
+		for (int i = 1; i <= CAP_SEGMENTS; i++) {
+			float c = COS[i];
+			float s = SIN[i];
+			float nx = x + sx * c + fx * s;
+			float ny = y + sy * c + fy * s;
+			float nz = z + sz * c + fz * s;
+			quad(vc, pose, r, g, b, x, y, z, a, px, py, pz, 0, nx, ny, nz, 0, x, y, z, a);
+			px = nx;
+			py = ny;
+			pz = nz;
+		}
+	}
+
+	private static float distSq(float[] p, int a, int b) {
+		float dx = p[b * 3] - p[a * 3];
+		float dy = p[b * 3 + 1] - p[a * 3 + 1];
+		float dz = p[b * 3 + 2] - p[a * 3 + 2];
+		return dx * dx + dy * dy + dz * dz;
 	}
 
 	/** Круг, яркий в центре и прозрачный по краю. */

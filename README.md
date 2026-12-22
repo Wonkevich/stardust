@@ -1,9 +1,13 @@
 # Stardust - Better Experience
 
+[![Twitch](publish/page/link_twitch.png)](https://twitch.tv/wonkevich) [![Telegram](publish/page/link_telegram.png)](https://t.me/wonkevich)
+
 A client-side Minecraft mod that makes experience feel alive: picked up experience flies across your screen
 straight into the experience bar, as classic orbs or glowing comets with trails, in any color you like.
 
 **Русский** - [ниже](#русский).
+
+![Glowing comets fly into the experience bar](publish/gifs/stardust_comets.gif)
 
 ## Features
 
@@ -18,6 +22,22 @@ straight into the experience bar, as classic orbs or glowing comets with trails,
   Mending pulls experience into the repaired gear. On death the experience scatters out of the bar.
 - **Melody.** Each orb in a row plays one note higher; after a pause the melody starts over.
 - Experience picked up by other players flies to them and fades out. `/tick freeze` freezes the comets too.
+
+Two looks:
+
+![Comets on the left, classic orbs on the right](publish/gifs/looks_both.gif)
+
+A new level:
+
+![A new level: comets on the left, classic orbs on the right](publish/gifs/level_up_both.gif)
+
+Any color:
+
+![The color picker and comets in a violet and pink gradient](publish/gifs/colors.gif)
+
+Enchanting:
+
+![Spent levels fly into the item: comets on the left, classic orbs on the right](publish/gifs/enchanting_both.gif)
 
 Stardust is client-side only: install it on your game, and it works on any server - vanilla, Paper, Folia,
 with plugins. The server does not notice anything.
@@ -77,7 +97,7 @@ Forks are welcome and may use the original name, e.g. "Stardust Fork" or "Stardu
 
 Please use your own icon for your fork, so it is not confused with the original.
 
-Author: **Wonkevich** - [twitch.tv/wonkevich](https://twitch.tv/wonkevich)
+Author: **Wonkevich** - [twitch.tv/wonkevich](https://twitch.tv/wonkevich), [t.me/wonkevich](https://t.me/wonkevich)
 
 ---
 
@@ -153,4 +173,4 @@ Embeddium, Iris, Lithium, FerriteCore, ModernFix, ImmediatelyFast и Entity Cull
 Логотип оригинала можно показывать рядом со ссылкой на оригинал, но иконкой своего проекта лучше сделать свою,
 чтобы форк не путали с оригиналом.
 
-Автор: **Wonkevich** - [twitch.tv/wonkevich](https://twitch.tv/wonkevich)
+Автор: **Wonkevich** - [twitch.tv/wonkevich](https://twitch.tv/wonkevich), [t.me/wonkevich](https://t.me/wonkevich)

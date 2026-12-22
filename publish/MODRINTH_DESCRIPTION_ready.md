@@ -1,5 +1,7 @@
 # ✨ Stardust - Better Experience
 
+[Twitch](https://twitch.tv/wonkevich) | [Telegram](https://t.me/wonkevich) | [GitHub](https://github.com/Wonkevich/stardust)
+
 **Stardust** makes experience feel alive. Picked up experience does not just vanish: it leaves the world right where you saw it, flies across your screen and lands in your experience bar, exactly where the fill ends.
 
 The bar fills as each orb arrives, every pickup in a row sounds a note higher, and a new level bursts into a ring of sparks. Keep the classic vanilla orbs or switch to glowing comets with trails, and paint it all in any color you like.
@@ -92,6 +94,7 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 Made by **Wonkevich**. Streams, devlogs and new mods - come say hi!
 
 - Twitch: [twitch.tv/wonkevich](https://twitch.tv/wonkevich)
+- Telegram: [t.me/wonkevich](https://t.me/wonkevich)
 - Patreon: [patreon.com/cw/Wonkevich](https://www.patreon.com/cw/Wonkevich)
 
 ---
@@ -186,4 +189,5 @@ Made by **Wonkevich**. Streams, devlogs and new mods - come say hi!
 Сделал **Wonkevich**. Стримы, девлоги и новые моды - заглядывай!
 
 - Twitch: [twitch.tv/wonkevich](https://twitch.tv/wonkevich)
+- Telegram: [t.me/wonkevich](https://t.me/wonkevich)
 - Patreon: [patreon.com/cw/Wonkevich](https://www.patreon.com/cw/Wonkevich)

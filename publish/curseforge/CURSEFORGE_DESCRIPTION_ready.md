@@ -1,48 +1,56 @@
-![Stardust - Better Experience](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/title.png)
+# Stardust - Better Experience
 
-![Glowing comets fly from a defeated mob along curved arcs straight into the experience bar](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/hero.png)
+[![Twitch](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/link_twitch.png)](https://twitch.tv/wonkevich) [![Telegram](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/link_telegram.png)](https://t.me/wonkevich) [![GitHub](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/link_github.png)](https://github.com/Wonkevich/stardust)
 
-![What is Stardust?](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_what_en.png)
+![Glowing comets fly into the experience bar](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/stardust_comets.gif)
+
+## What is Stardust?
 
 **Stardust** makes experience feel alive. Picked up experience does not just vanish: it leaves the world right where you saw it, flies across your screen and lands in your experience bar, exactly where the fill ends.
 
 The bar fills as each orb arrives, every pickup in a row sounds a note higher, and a new level bursts into a ring of sparks. Keep the classic vanilla orbs or switch to glowing comets with trails, and paint it all in any color you like.
 
-![Client-side, works on any server](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/badge_client.png)
+**Client-side, works on any server.**
 
 🇷🇺 Описание на русском - ниже.
 
-![Divider line with sparkles](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+---
 
-![How it works](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_howto_en.png)
+## How it works
 
-![Comets circling above the grass with swirling tails](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_comets.png)
+![Two looks: comets on the left, classic orbs on the right](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/looks_both.gif)
 
 **1. Two looks**
 
 Classic vanilla orbs, or comets: a bright star with turning rays and a soft tail that swirls around the real orb.
 
-![Comets flying from different sides into a player](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_pickup.png)
+![Experience orbs fly to the player and on into the bar](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/stardust_classic.gif)
 
 **2. They come to you**
 
 Experience curves toward you and lands right on target. Experience picked up by other players flies to them and fades.
 
-![A golden comet diving into the experience bar with a flash](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_bar.png)
+![Comets dive into the experience bar where the fill ends](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/into_bar.gif)
 
 **3. Straight into the bar**
 
 What you pick up leaves the world at its spot on your screen, flies along an arc and hits the bar where the fill ends, with a flash.
 
-![A ring of sparks around the level number](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_level.png)
+![A new level: comets on the left, classic orbs on the right](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/level_up_both.gif)
 
 **4. Level up**
 
 The bar and the level number grow as each orb lands, not in one jump. A new level bursts into a ring of sparks.
 
-![Divider line with sparkles](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+![Spent levels fly from the bar into the enchanted item: comets on the left, classic orbs on the right](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/enchanting_both.gif)
 
-![Features](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_features_en.png)
+**5. Experience in menus**
+
+Spent levels fly out of the bar into the item you enchant.
+
+---
+
+## Features
 
 - **Into the experience bar.** Picked up experience flies from its place on your screen into the bar and lands exactly where the fill ends.
 - **Two looks.** Classic vanilla orbs (default) or glowing comets with curving tails. Switch any time: `/stardust style comets` or `classic`.
@@ -57,15 +65,15 @@ The bar and the level number grow as each orb lands, not in one jump. A new leve
 - **Client-side only.** Works on vanilla, Paper, Folia and modded servers. Nobody else needs the mod.
 - **English and Russian** translations.
 
-![Colors](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_colors_en.png)
+## Colors
 
-![Orbs from green to violet with values 1, 3, 7, 17, 37, 73](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/colors.png)
+![Pick a color and the comets, the bar and the level number take it](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/colors.gif)
 
 In *By value* mode the color shows how much experience an orb carries: green for the smallest, then lime, gold, orange, pink and violet for the biggest. Other modes: Vanilla, Single color, Gradient and Rainbow.
 
-![Divider line with sparkles](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+---
 
-![Settings](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_settings_en.png)
+## Settings
 
 Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust → Config** (NeoForge, Forge) or the `/stardust` command. Changes apply right away. The file is `config/stardust.json`.
 
@@ -84,7 +92,7 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 | Melody | On | Rising notes for pickups in a row. Off - vanilla random pitch |
 | Volume | 60% | Pickup sound volume |
 
-![Commands](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_commands_en.png)
+## Commands
 
 | Command | What it does |
 |---|---|
@@ -95,9 +103,9 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 | `/stardust color speed <25-300>` | Shimmer speed |
 | `/stardust test [1-64]` | Scatter orbs around you that only you can see |
 
-![Divider line with sparkles](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+---
 
-![Requirements](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_requirements_en.png)
+## Requirements
 
 |  |  |
 |---|---|
@@ -108,7 +116,7 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 | Java | 25 for 26.x, 21 for 1.21.x, 17 for 1.20.1 |
 | Side | Client only |
 
-![Compatibility](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_compat_en.png)
+## Compatibility
 
 - Works on any server: the server keeps sending ordinary experience orbs, Stardust only changes how your game shows them.
 - Made to live alongside performance mods: Sodium, Embeddium, Iris, Lithium, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling and others change different parts of the game than Stardust does.
@@ -117,49 +125,55 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 
 ---
 
-![Stardust - Better Experience](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/title.png)
+# Stardust - Better Experience
 
-![Светящиеся кометы летят от побеждённого моба по дугам прямо в полоску опыта](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/hero.png)
+![Светящиеся кометы влетают в полоску опыта](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/stardust_comets.gif)
 
-![Что такое Stardust?](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_what_ru.png)
+## Что такое Stardust?
 
 **Stardust** оживляет опыт. Подобранный опыт не просто исчезает: он отрывается от мира ровно там, где ты его видел, летит через экран и влетает в полоску опыта точно туда, где кончается заливка.
 
 Полоска заполняется, когда долетает каждый шарик, каждый подбор подряд звучит на ноту выше, а новый уровень взрывается кольцом искр. Оставь классические ванильные шарики или включи светящиеся кометы с хвостами - и раскрась всё в любой цвет.
 
-![Только клиент, работает на любом сервере](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/badge_client_ru.png)
+**Только клиент, работает на любом сервере.**
 
-![Разделитель с искрами](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+---
 
-![Как это работает](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_howto_ru.png)
+## Как это работает
 
-![Кометы кружат над травой, хвосты закручиваются дугами](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_comets.png)
+![Два вида: слева кометы, справа классические шарики](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/looks_both.gif)
 
 **1. Два вида**
 
 Классические ванильные шарики или кометы: яркая звезда с поворачивающимися лучами и мягким хвостом, который кружит вокруг настоящего шарика.
 
-![Кометы летят с разных сторон в игрока](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_pickup.png)
+![Шарики опыта летят к игроку и дальше в полоску](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/stardust_classic.gif)
 
 **2. Летят к тебе**
 
 Опыт летит к тебе по дуге и садится точно в цель. Опыт, подобранный другими игроками, долетает до них и гаснет.
 
-![Золотая комета ныряет в полоску опыта со вспышкой](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_bar.png)
+![Кометы ныряют в полоску опыта там, где кончается заливка](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/into_bar.gif)
 
 **3. Прямо в полоску**
 
 Подобранное отрывается от мира в своей точке экрана, летит по дуге и бьёт в полоску там, где кончается заливка, со вспышкой.
 
-![Кольцо искр вокруг цифры уровня](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/step_level.png)
+![Новый уровень: слева кометы, справа классические шарики](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/level_up_both.gif)
 
 **4. Новый уровень**
 
 Полоска и цифра уровня растут, когда долетает каждый шарик, а не одним рывком. Новый уровень взрывается кольцом искр.
 
-![Разделитель с искрами](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+![Потраченные уровни летят из полоски в предмет: слева кометы, справа классические шарики](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/enchanting_both.gif)
 
-![Особенности](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_features_ru.png)
+**5. Опыт в интерфейсах**
+
+Потраченные уровни вылетают из полоски в предмет, который ты зачаровываешь.
+
+---
+
+## Особенности
 
 - **В полоску опыта.** Подобранный опыт летит со своего места на экране в полоску и попадает точно туда, где кончается заливка.
 - **Два вида.** Классические ванильные шарики (по умолчанию) или светящиеся кометы с изогнутыми хвостами. Переключить можно в любой момент: `/stardust style comets` или `classic`.
@@ -174,15 +188,15 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 - **Только клиент.** Работает на ванильных, Paper, Folia и модовых серверах. Другим игрокам мод не нужен.
 - **Английский и русский** языки.
 
-![Цвета](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_colors_ru.png)
+## Цвета
 
-![Шарики от зелёного до фиолетового со значениями 1, 3, 7, 17, 37, 73](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/colors.png)
+![Выбираешь цвет - его берут кометы, полоска и цифра уровня](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/gifs/colors.gif)
 
 В режиме *По ценности* цвет показывает, сколько опыта в шарике: зелёный у самых мелких, дальше салатовый, золотой, оранжевый, розовый и фиолетовый у самых крупных. Другие режимы: Как в ванили, Один цвет, Градиент и Радуга.
 
-![Разделитель с искрами](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+---
 
-![Настройки](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_settings_ru.png)
+## Настройки
 
 Открываются через **Mod Menu → Stardust** (Fabric, Quilt), **Моды → Stardust → Настроить** (NeoForge, Forge) или командой `/stardust`. Изменения применяются сразу. Файл - `config/stardust.json`.
 
@@ -201,7 +215,7 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 | Мелодия | Вкл | Подбор подряд звучит всё выше. Выкл - как в ванили |
 | Громкость | 60% | Громкость звука подбора |
 
-![Команды](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_commands_ru.png)
+## Команды
 
 | Команда | Что делает |
 |---|---|
@@ -212,9 +226,9 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 | `/stardust color speed <25-300>` | Скорость переливания |
 | `/stardust test [1-64]` | Насыпать вокруг шарики, которые видишь только ты |
 
-![Разделитель с искрами](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/divider.png)
+---
 
-![Требования](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_requirements_ru.png)
+## Требования
 
 |  |  |
 |---|---|
@@ -225,7 +239,7 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 | Java | 25 для 26.x, 21 для 1.21.x, 17 для 1.20.1 |
 | Сторона | Только клиент |
 
-![Совместимость](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_compat_ru.png)
+## Совместимость
 
 - Работает на любом сервере: сервер по-прежнему присылает обычные шарики опыта, Stardust меняет только то, как их показывает твоя игра.
 - Сделан так, чтобы уживаться с модами на оптимизацию: Sodium, Embeddium, Iris, Lithium, FerriteCore, ModernFix, ImmediatelyFast, Entity Culling и другие меняют не те части игры, что Stardust.
@@ -234,10 +248,10 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 
 ---
 
-![Author](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/h_author_en.png)
+## Author
 
 Made by **Wonkevich**. Streams, devlogs and new mods - come say hi!
 
 Сделал **Wonkevich**. Стримы, девлоги и новые моды - заглядывай!
 
-[![Twitch](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/btn_twitch.png)](https://twitch.tv/wonkevich) [![Patreon](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/btn_patreon.png)](https://www.patreon.com/cw/Wonkevich)
+[![Twitch](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/btn_twitch.png)](https://twitch.tv/wonkevich) [![Telegram](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/btn_telegram.png)](https://t.me/wonkevich) [![Patreon](https://raw.githubusercontent.com/Wonkevich/stardust/main/publish/page/btn_patreon.png)](https://www.patreon.com/cw/Wonkevich)

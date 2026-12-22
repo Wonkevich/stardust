@@ -1,7 +1,9 @@
 # Stardust - данные для CurseForge
 
 Все поля по порядку, как их спрашивает CurseForge. Копируй значения как есть.
-Кабинет автора: https://authors.curseforge.com
+
+- Кабинет автора: https://authors.curseforge.com
+- Создать проект: https://authors.curseforge.com/#/projects/create/choose-game
 
 ## 0. Перед началом
 
@@ -38,8 +40,8 @@ Picked up experience flies across your screen into the experience bar - classic 
 - Вставь `publish\curseforge\CURSEFORGE_DESCRIPTION_ready.md` целиком.
 - Английский идёт первым, русский - ниже: CurseForge требует, чтобы английский был первым.
 - Кнопки Twitch и Patreon уже стоят в самом низу - туда, где CurseForge разрешает донаты и соцсети.
-- Если картинки в предпросмотре не показываются, загрузи их кнопкой картинки в самом редакторе из папки `publish\page`
-  и замени ссылки. Сами картинки лежат там же, имена совпадают.
+- В описании только записи из игры (`publish/gifs`), рисунков нет. Картинки берутся с GitHub, поэтому сначала `publish.bat`,
+  потом вставляй описание. Копируй из Блокнота и вставляй через Ctrl+Shift+V, иначе редактор обернёт текст в блок кода.
 
 ## 3. Ссылки (Project settings → Links / Source)
 
@@ -55,21 +57,16 @@ Picked up experience flies across your screen into the experience bar - classic 
 
 | Файл | Title | Description |
 |---|---|---|
-| `publish/gifs/stardust_comets.gif` | `Comets in game` | `Glowing comets fly into the experience bar` |
-| `publish/gifs/stardust_classic.gif` | `Classic orbs in game` | `Vanilla-style orbs fly into the experience bar` |
-| `publish/gallery_banner.png` | `Stardust (illustration)` | `Illustration, not a game screenshot` |
-| `publish/page/step_comets.png` | `Comets (illustration)` | `Comets circling above the grass` |
-| `publish/page/step_bar.png` | `Into the bar (illustration)` | `A comet diving into the experience bar` |
-| `publish/page/step_level.png` | `Level up (illustration)` | `A ring of sparks around the level number` |
-| `publish/page/colors.png` | `Colors (illustration)` | `Orb colors from green to violet by value` |
+| `publish/gifs/stardust_comets.gif` | `Comets` | `Glowing comets fly into the experience bar` |
+| `publish/gifs/stardust_classic.gif` | `Classic orbs` | `Vanilla-style orbs fly into the experience bar` |
+| `publish/gifs/looks_both.gif` | `Two looks` | `Comets on the left, classic orbs on the right` |
+| `publish/gifs/into_bar.gif` | `Into the bar` | `Comets land where the fill ends` |
+| `publish/gifs/level_up_both.gif` | `Level up` | `The moment of a new level in both looks` |
+| `publish/gifs/colors.gif` | `Colors` | `The color picker and comets in a two-color gradient` |
+| `publish/gifs/enchanting_both.gif` | `Enchanting` | `Spent levels fly from the bar into the item` |
 
-- Первыми ставь гифки из игры: они показывают мод как есть.
-- Рисунки подписаны как illustration: у CurseForge есть правило, что картинка не должна обманывать насчёт того,
-  как мод выглядит в игре. Подпись снимает вопрос.
-- Если CurseForge не примет гифку по размеру (comets - 8 МБ), запиши покороче или загрузи как видео на YouTube
-  и вставь ссылкой.
-- Хорошо бы добавить 2-3 своих скриншота: кометы ночью над травой, кольцо нового уровня, стол зачарования.
-  Быстро без мобов - `/stardust test 30`.
+- Всё это записи из игры. Рисунки из `publish/page` и баннер в галерею не нужны.
+- Если CurseForge не примет гифку по размеру (самая большая - comets, 4 МБ), пропусти её: в описании она всё равно есть.
 
 ## 5. Файлы (Upload File)
 
@@ -106,7 +103,8 @@ Picked up experience flies across your screen into the experience bar - classic 
 
 ## 6. Отправка
 
+- Проект уходит на проверку сам, когда загружен первый файл. Поэтому описание, ссылки и картинки заполни до файлов.
 - Проверь предпросмотр страницы: английский сверху, картинки открываются, кнопки внизу.
-- Submit for review. Обычно проверяют от нескольких часов до пары дней.
+- Обычно проверяют от нескольких минут до трёх рабочих дней.
 - Если вернут на доработку - исправь то, что написано в письме, и отправь снова. Проект не удаляй и не создавай
   заново: CurseForge прямо просит так не делать.

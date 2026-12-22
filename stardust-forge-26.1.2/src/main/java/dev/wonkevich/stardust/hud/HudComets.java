@@ -39,6 +39,16 @@ public final class HudComets {
 	private static final int MAX_FLIGHTS = 48;
 	private static final float FLASH_S = 0.45f;
 	private static final float RING_S = 0.9f;
+	/** Доля полёта, после которой комета уже не меняет цель. */
+	private static final float LATE = 0.55f;
+	/** К этой доле полёта комета из мира уменьшается до обычного размера. */
+	private static final float SETTLE = 0.65f;
+	private static final int TAKEOVER_TICKS = 12;
+	private static final float GLOW_SIZE = 20f;
+	private static final float STAR_SIZE = 16f;
+	/** Поперечник свечения и размах лучей кометы в мире, в блоках (см. CometGeometry). */
+	private static final float WORLD_GLOW = 0.6f;
+	private static final float WORLD_STAR = 1.1f;
 	/** Сколько ждём, не ушёл ли подобранный опыт на починку предмета. */
 	private static final long MENDING_WAIT_NS = 700_000_000L;
 	private static final EquipmentSlot[] EQUIPMENT = {
@@ -82,6 +92,18 @@ public final class HudComets {
 		final float[] ty = new float[TRAIL_POINTS];
 		final long[] tt = new long[TRAIL_POINTS];
 		int tn;
+		/** Уровень на полоске в прошлом кадре, -1 - ещё не смотрели. */
+		int level = -1;
+		float lastTx;
+		/** Полоска перескочила на новый уровень: на сколько сместилась цель и в какой момент полёта. */
+		float shift;
+		float shiftAt;
+		boolean locked;
+		/** Продолжает комету из мира (см. takeOver). */
+		boolean fromWorld;
+		/** Во сколько раз свечение и лучи в начале полёта крупнее обычного. */
+		float nearGlow = 1f;
+		float nearStar = 1f;
 	}
 
 	private record Flash(float x, float y, int color, long start, float scale, boolean bar) {
@@ -111,14 +133,15 @@ public final class HudComets {
 	 * @param test шарик от /stardust test: сервер о нём не знает, настоящего опыта нет - полоска заполняется
 	 *             только на экране, чтобы было видно, как это работает
 	 * @param age  возраст шарика в тиках - чтобы цвет кометы продолжил переливаться с того же места
+	 * @param trail хвост кометы в мире: на экране она летит дальше с ним же; может быть null
 	 */
-	public static void pickedUp(Vec3 world, int value, boolean test, float age) {
+	public static void pickedUp(Vec3 world, int value, boolean test, float age, Comets.Trail trail) {
 		Minecraft mc = Minecraft.getInstance();
 		// В творческом полоски опыта нет, а при «дожде» из сотен шариков (ферма) не перегружаем экран
 		boolean noBar = mc.player == null || mc.player.isCreative() || mc.player.isSpectator();
 
 		if (StardustConfig.hudComets && !noBar && FLIGHTS.size() < MAX_FLIGHTS) {
-			launch(world, value, test, age);
+			launch(world, value, test, age, trail);
 		} else {
 			Melody.play();
 
@@ -141,13 +164,14 @@ public final class HudComets {
 	}
 
 	/** Запустить комету из точки мира в полоску опыта. */
-	public static void launch(Vec3 world, int value, boolean test, float age) {
+	private static void launch(Vec3 world, int value, boolean test, float age, Comets.Trail trail) {
 		Minecraft mc = Minecraft.getInstance();
 		int w = mc.getWindow().getGuiScaledWidth();
 		int h = mc.getWindow().getGuiScaledHeight();
 		float[] s = Comets.visiblePoint(world, w, h);
 
 		Flight f = create(value);
+		boolean seen = false;
 
 		if (s == null || underWindow(mc, s[0], s[1])) {
 			// Шарик не видно (за спиной, за краем экрана, за стеной или за окном точила, печки, сундука) -
@@ -157,12 +181,18 @@ public final class HudComets {
 		} else {
 			f.sx = clamp(s[0], 6, w - 6);
 			f.sy = clamp(s[1], 6, h - 6);
+			seen = true;
 		}
 
 		float tx = barLeft(w) + BAR_WIDTH * (mc.player != null ? XpBar.target(mc.player) : 0.5f);
 		aim(f, tx, barY(h));
 		f.start = System.nanoTime();
 		f.phase = age - nowTicks(f.start);
+
+		if (seen && !f.classic) {
+			takeOver(f, world, trail, w, h);
+		}
+
 		f.test = test;
 		f.pickup = true;
 
@@ -172,6 +202,28 @@ public final class HudComets {
 
 		FLIGHTS.add(f);
 		XpBar.launch(value);
+	}
+
+	/** Комета на экране начинает того же размера и с тем же хвостом, какой была в мире: перехода не видно. */
+	private static void takeOver(Flight f, Vec3 world, Comets.Trail trail, int w, int h) {
+		f.fromWorld = true;
+		float block = Comets.pixelsPerBlock(world, h) * Palette.scale(f.value);
+		f.nearGlow = clamp(block * WORLD_GLOW / (GLOW_SIZE * f.scale), 1f, 3f);
+		f.nearStar = clamp(block * WORLD_STAR / (STAR_SIZE * f.scale), 1f, 5f);
+
+		if (trail == null) {
+			return;
+		}
+
+		for (int i = Math.min(trail.count() - 1, Math.min(Comets.trailTicks(), TAKEOVER_TICKS)); i >= 1; i--) {
+			float[] p = Comets.project(trail.point(i), w, h);
+
+			if (p == null) {
+				f.tn = 0;
+			} else {
+				addTrail(f, p[0], p[1], f.start - i * 50_000_000L);
+			}
+		}
 	}
 
 	/**
@@ -359,7 +411,7 @@ public final class HudComets {
 				int slot = mended(f, p);
 
 				if (slot >= 0) {
-					position(f, Math.min(t, 0.999f), barTx, barTy);
+					position(f, Math.min(t, 0.999f), barTarget(f, barTx, t), barTy);
 					float[] to = equipmentPos(slot, p, w, h);
 					f.kind = Kind.POINT;
 					f.items = null;
@@ -376,7 +428,7 @@ public final class HudComets {
 				}
 			}
 
-			float tx = f.kind == Kind.BAR ? barTx : f.ex;
+			float tx = f.kind == Kind.BAR ? barTarget(f, barTx, t) : f.ex;
 			float ty = f.kind == Kind.BAR ? barTy : f.ey;
 
 			if (t >= 1f) {
@@ -397,14 +449,7 @@ public final class HudComets {
 			}
 
 			addTrail(f, x, y, now);
-			drawTrail(g, f, now, bright * fade);
-
-			// Голова
-			float s = f.scale;
-			int hot = Palette.towardWhite(f.color, 0.7f);
-			sprite(g, GLOW, x, y, 20 * s, 0, f.color, 0.55f * bright * fade);
-			sprite(g, GLOW, x, y, 8 * s, 0, 0xFFFFFF, 0.8f * bright * fade);
-			sprite(g, STAR, x, y, 16 * s, f.spin + t * 5f, hot, 0.65f * bright * fade);
+			drawComet(g, f, x, y, t, now, bright * fade);
 		}
 
 		// Вспышки: в полоске - с волной света, на предмете - просто вспышка
@@ -499,10 +544,37 @@ public final class HudComets {
 		}
 	}
 
+	/**
+	 * Куда по горизонтали летит комета. С новым уровнем заливка прыгает из конца полоски в начало: цель переводим
+	 * плавно, а комета, которая уже почти долетела, садится туда, куда летела. Иначе она прыгнула бы через весь экран.
+	 */
+	private static float barTarget(Flight f, float barTx, float t) {
+		int level = (int) XpBar.shownLevels();
+
+		if (f.level >= 0 && level != f.level) {
+			if (t > LATE) {
+				f.locked = true;
+			} else {
+				f.shift = f.lastTx - barTx;
+				f.shiftAt = t;
+			}
+		}
+
+		f.level = level;
+
+		if (!f.locked) {
+			float left = Math.max(0f, 1f - (t - f.shiftAt) / (1f - f.shiftAt));
+			f.lastTx = barTx + f.shift * left * left * (3 - 2 * left);
+		}
+
+		return f.lastTx;
+	}
+
 	/** Точка на дуге с плавным разгоном и торможением - в {@link #posX}, {@link #posY}. */
 	private static void position(Flight f, float t, float tx, float ty) {
+		// Разгон не слишком плавный: иначе комета в начале заметно висит на месте
 		float k = -2 * t + 2;
-		float e = t < 0.5f ? 4 * t * t * t : 1 - k * k * k / 2;
+		float e = t < 0.5f ? 2 * t * t : 1 - k * k / 2;
 		float u = 1 - e;
 		posX = u * u * f.sx + 2 * u * e * f.cx + e * e * tx;
 		posY = u * u * f.sy + 2 * u * e * f.cy + e * e * ty;
@@ -532,10 +604,25 @@ public final class HudComets {
 		f.tn++;
 	}
 
-	private static void drawTrail(GuiGraphicsExtractor g, Flight f, long now, float bright) {
-		float life = 0.2f * StardustConfig.trailLength / 100f;
-		// Хвост - цепочка мягких пятен. Когда комет много, пятна реже
-		float spacing = FLIGHTS.size() > 16 ? 4.5f : 3f;
+	private static void drawComet(GuiGraphicsExtractor g, Flight f, float x, float y, float t, long now, float bright) {
+		float k = f.fromWorld ? Math.max(0f, 1f - t / SETTLE) : 0f;
+		float near = k * k * (3 - 2 * k);
+		float glow = f.scale * (1 + (f.nearGlow - 1) * near);
+		float star = f.scale * (1 + (f.nearStar - 1) * near);
+		drawTrail(g, f, now, glow, near, bright);
+
+		int hot = Palette.towardWhite(f.color, 0.7f);
+		sprite(g, GLOW, x, y, GLOW_SIZE * glow, 0, f.color, 0.55f * bright);
+		sprite(g, GLOW, x, y, 10 * glow, 0, 0xFFFFFF, 0.85f * bright);
+		sprite(g, STAR, x, y, STAR_SIZE * star, f.spin + t * 5f, hot, 0.65f * bright);
+	}
+
+	/** Хвост - цепочка мягких пятен: широкое цветное свечение и светлая сердцевина, как у комет в мире. */
+	private static void drawTrail(GuiGraphicsExtractor g, Flight f, long now, float size, float near, float bright) {
+		// Сразу после подбора хвост ещё длинный, как в мире, и укорачивается в полёте
+		float life = (0.2f + 0.4f * near) * StardustConfig.trailLength / 100f;
+		boolean crowd = FLIGHTS.size() > 16;
+		int hot = Palette.towardWhite(f.color, 0.75f);
 
 		for (int i = f.tn - 2; i >= 0; i--) {
 			float age0 = (now - f.tt[i]) / 1e9f / life;
@@ -547,10 +634,16 @@ public final class HudComets {
 
 			float dx = f.tx[i + 1] - f.tx[i];
 			float dy = f.ty[i + 1] - f.ty[i];
-			int steps = Math.max(1, (int) (Math.sqrt(dx * dx + dy * dy) / spacing));
+			float width = (3 + 9 * (1 - Math.max(0f, age1))) * size;
+			// Пятна ложатся внахлёст, иначе тонкий конец хвоста распадается на точки. Когда комет много - реже
+			float spacing = crowd ? 4.5f : Math.max(1f, width * 0.2f);
+			float len = (float) Math.sqrt(dx * dx + dy * dy);
+			int steps = Math.max(1, (int) Math.ceil(len / spacing));
+			// Чем чаще пятна, тем прозрачнее каждое: яркость хвоста не зависит от частоты кадров
+			float dense = Math.min(1f, len / steps / (width * 0.35f));
 
-			for (int k = 0; k < steps; k++) {
-				float m = k / (float) steps;
+			for (int j = 0; j < steps; j++) {
+				float m = j / (float) steps;
 				float age = age0 + (age1 - age0) * m;
 
 				if (age >= 1f) {
@@ -560,7 +653,12 @@ public final class HudComets {
 				float fade = 1 - Math.max(0f, age);
 				float x = f.tx[i] + dx * m;
 				float y = f.ty[i] + dy * m;
-				sprite(g, GLOW, x, y, (4 + 10 * fade) * f.scale, 0, f.color, fade * fade * 0.4f * bright);
+				float a = fade * fade * dense * bright;
+				sprite(g, GLOW, x, y, (3 + 9 * fade) * size, 0, f.color, 0.4f * a);
+
+				if (!crowd) {
+					sprite(g, GLOW, x, y, (1.5f + 3.5f * fade) * size, 0, hot, 0.55f * a);
+				}
 			}
 		}
 	}

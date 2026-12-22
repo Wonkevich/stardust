@@ -45,6 +45,15 @@ public final class Comets {
 
 	/** Хвост одной кометы: позиции головы на концах тиков, новая - первая. */
 	public static final class Trail {
+		public int count() {
+			return count;
+		}
+
+		/** Где была голова i тиков назад. */
+		public Vec3 point(int i) {
+			return new Vec3(xs[i], ys[i], zs[i]);
+		}
+
 		final double[] xs = new double[MAX_HISTORY];
 		final double[] ys = new double[MAX_HISTORY];
 		final double[] zs = new double[MAX_HISTORY];
@@ -378,6 +387,18 @@ public final class Comets {
 		return new float[] {(nx * 0.5f + 0.5f) * guiWidth, (1f - (ny * 0.5f + 0.5f)) * guiHeight};
 	}
 
+	/** Сколько точек интерфейса занимает один блок на таком расстоянии. 0 - камера неизвестна или точка за спиной. */
+	public static float pixelsPerBlock(Vec3 p, int guiHeight) {
+		if (!cameraValid) {
+			return 0f;
+		}
+
+		Vector3f rel = new Vector3f((float) (p.x - camX), (float) (p.y - camY), (float) (p.z - camZ));
+		CAM_ROT.transformInverse(rel);
+		float w = PROJECTION.transform(new Vector4f(rel, 1f)).w;
+		return w <= 0.05f ? 0f : Math.abs(PROJECTION.m11()) * 0.5f * guiHeight / w;
+	}
+
 	/** Насыпать вокруг игрока шариков опыта (только у себя): посмотреть, как это выглядит, без мобов. */
 	public static int spawnTest(Minecraft mc, int count) {
 		LocalPlayer p = mc.player;
@@ -439,7 +460,7 @@ public final class Comets {
 
 			if (orb.tickCount > 15 && d < 0.9) {
 				picked.add(f.getKey());
-				HudComets.pickedUp(pickupPoint(orb), orb.getValue(), true, orb.tickCount);
+				HudComets.pickedUp(pickupPoint(orb), orb.getValue(), true, orb.tickCount, trail(orb.getId()));
 			}
 		}
 

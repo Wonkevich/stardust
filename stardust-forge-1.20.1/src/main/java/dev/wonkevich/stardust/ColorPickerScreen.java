@@ -2,6 +2,8 @@ package dev.wonkevich.stardust;
 
 import java.util.function.IntConsumer;
 
+import com.mojang.blaze3d.platform.InputConstants;
+
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -161,7 +163,7 @@ public class ColorPickerScreen extends Screen {
 
 	@Override
 	public boolean mouseClicked(double ex, double ey, int button) {
-		if (button == 0) {
+		if (button == InputConstants.MOUSE_BUTTON_LEFT) {
 			double x = ex;
 			double y = ey;
 

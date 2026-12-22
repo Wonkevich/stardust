@@ -2,6 +2,10 @@
 
 Все поля по порядку, как их спрашивает Modrinth. Копируй значения как есть.
 
+- Мои проекты (создать новый здесь): https://modrinth.com/dashboard/projects
+- Правила: https://modrinth.com/legal/rules
+- Поддержка: support@modrinth.com
+
 ## 1. Создание проекта (Create a project)
 
 | Поле | Значение |
@@ -23,10 +27,10 @@ Picked up experience flies across your screen into the experience bar, which fil
 никуда на страницу - ни в иконку, ни в галерею, ни в описание. Рисунки из `publish/page`, баннер и иконки из `publish`
 нарисованы кодом, который написан с помощью ИИ, поэтому на Modrinth их не используем (на CurseForge - можно).
 
-Варианты иконки:
-- вырезать квадрат из своего скриншота игры (например, комета влетает в полоску опыта), 512x512 или меньше, до 256 KiB;
-- нарисовать самому (Modrinth прямо пишет, что даже простой рисунок от руки лучше, чем картинка от ИИ);
-- оставить без иконки.
+Готовые иконки, вырезаны из записи игры (400x400, до 256 KiB):
+
+- `publish/modrinth/icon_1_comet.png` - одна комета, лучше читается в маленьком размере;
+- `publish/modrinth/icon_2_comet_and_bar.png` - комета летит в полоску опыта.
 
 ## 3. Описание (Description)
 
@@ -53,6 +57,24 @@ Picked up experience flies across your screen into the experience bar, which fil
 выкладывать публично. Большая часть кода Stardust написана с помощью ИИ, поэтому до отправки спроси у поддержки Modrinth,
 допустят ли его. В вопросе скажи про долю ИИ прямо. Пока ответа нет, публикуй на GitHub и CurseForge.
 
+Письмо на support@modrinth.com (проверь, что всё в нём верно, и поправь под себя):
+
+```
+Subject: Is my AI-assisted mod allowed on Modrinth?
+
+Hi! I made a client-side Fabric/Forge/NeoForge mod called Stardust - Better Experience.
+It sends picked up experience flying across the screen into the experience bar.
+
+Most of the code was written with AI. The idea, the design decisions and the direction are mine.
+The description was also written with AI help, and the icon inside the jar was drawn by AI-written code.
+The project icon and the gallery on Modrinth use only my own in-game footage.
+
+I read section 6 of the Content Rules and I would fill in the AI disclosure.
+Can this project be published publicly, or does it count as primarily AI output?
+
+Source code: https://github.com/Wonkevich/stardust
+```
+
 ## 4. Настройки проекта (Settings)
 
 | Поле | Значение |
@@ -74,16 +96,20 @@ Picked up experience flies across your screen into the experience bar, which fil
 
 ## 6. Галерея (Gallery)
 
-Только кадры из игры - рисунки сюда нельзя (см. раздел 2).
+Только кадры из игры - рисунки сюда нельзя (см. раздел 2). Все файлы ниже вырезаны из записей игры.
 
 | Файл | Title | Description | Featured |
 |---|---|---|---|
 | `publish/gifs/stardust_comets.gif` | `Comets` | `Glowing comets fly into the experience bar` | да |
 | `publish/gifs/stardust_classic.gif` | `Classic orbs` | `Vanilla-style orbs fly into the experience bar` | нет |
+| `publish/modrinth/gallery_1_comets.png` | `Comets, screenshot` | `Comets fly to the player and into the bar` | нет |
+| `publish/modrinth/gallery_2_level_up.png` | `Level up` | `Sparks around the level number after a new level` | нет |
+| `publish/modrinth/gallery_3_comets_and_classic.png` | `Two looks` | `Comets on the left, classic orbs on the right` | нет |
+| `publish/modrinth/gallery_4_classic_orbs.png` | `Classic orbs, screenshot` | `Vanilla-style orbs fly to the player` | нет |
+| `publish/modrinth/gallery_5_enchanting.png` | `Enchanting` | `Spent experience flies from the bar into the item` | нет |
+| `publish/modrinth/gallery_6_colors.png` | `Colors` | `Comets in a violet and pink gradient, the bar and the level number match` | нет |
 
-Если Modrinth не примет гифку по размеру (comets - 8 МБ), запиши покороче.
-Добавь 3-4 своих скриншота: кометы над травой ночью, полёт в полоску, кольцо нового уровня, стол зачарования,
-ферма опыта. Быстро без мобов - `/stardust test 30`.
+Если Modrinth не примет гифку по размеру (comets - 4 МБ), сделай главной `gallery_1_comets.png`.
 
 ## 7. Версии (Create a version)
 
@@ -125,6 +151,6 @@ Picked up experience flies across your screen into the experience bar, which fil
 - Проверить каждый файл в игре: зайти в мир, `/stardust test 20`, `/stardust style comets`, `/kill`.
 - Зайти в мир, проверить `/stardust test` и подбор опыта с моба.
 - Проверить, что в Mod Menu (Fabric) и в списке модов (NeoForge, Forge) у мода иконка и открываются настройки.
-- Заполнить галерею своими скриншотами и гифками из игры.
+- Заполнить галерею (раздел 6).
 - Включить раскрытие ИИ (раздел 3a).
 - Отправить на модерацию (Submit for review).

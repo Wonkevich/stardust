@@ -135,7 +135,8 @@ public class StardustConfigScreen extends OptionsSubScreen {
 	private static OptionInstance<Boolean> style() {
 		String k = "stardust.config.style";
 		return new OptionInstance<>(k, OptionInstance.cachedConstantTooltip(Component.translatable(k + ".tooltip")),
-				(caption, v) -> Options.genericValueLabel(caption, Component.translatable(v ? k + ".classic" : k + ".comets")),
+				// Название настройки кнопка добавляет сама
+				(caption, v) -> Component.translatable(v ? k + ".classic" : k + ".comets"),
 				OptionInstance.BOOLEAN_VALUES, StardustConfig.classic, v -> StardustConfig.classic = v);
 	}
 

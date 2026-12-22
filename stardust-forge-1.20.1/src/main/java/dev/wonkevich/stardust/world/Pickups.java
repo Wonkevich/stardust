@@ -41,7 +41,7 @@ public final class Pickups {
 			// Шарик не убираем: несколько одинаковых шариков игра склеивает в один, и сервер «высасывает» его
 			// по частям - каждая часть приходит отдельным подбором. Когда он кончится, сервер уберёт его сам
 			// (так же делает и ванильная игра).
-			HudComets.pickedUp(Comets.pickupPoint(orb), orb.getValue(), false, orb.tickCount);
+			HudComets.pickedUp(Comets.pickupPoint(orb), orb.getValue(), false, orb.tickCount, Comets.trail(orb.getId()));
 			return true;
 		}
 
