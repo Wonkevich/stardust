@@ -1,0 +1,20 @@
+{
+	"required": true,
+	"package": "dev.wonkevich.stardust.mixin",
+	"compatibilityLevel": "JAVA_25",
+	"client": [
+		"ClientPacketListenerMixin",
+		"ExperienceBarMixin",
+		"GuiMixin",
+		"ContainerScreenAccessor",
+		"ScreenMixin",
+		"DeathScreenMixin",
+		"RenderTypeInvoker"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

@@ -5,7 +5,7 @@
 
 ## 0. Перед началом
 
-1. Собери моды: `build-26.3.bat` (файлы окажутся в `release\26.3`).
+1. Собери моды: `build-all.bat` (файлы окажутся в `release`, по версиям игры).
 2. Выложи проект на GitHub: `publish.bat` (репозиторий - **public**). В конце он сам запустит `make-description.bat`,
    и появится `publish\curseforge\CURSEFORGE_DESCRIPTION_ready.md` - описание со ссылками на картинки.
    Если GitHub уже есть, просто запусти `make-description.bat`.
@@ -73,23 +73,36 @@ Picked up experience flies across your screen into the experience bar - classic 
 
 ## 5. Файлы (Upload File)
 
-Один файл - одна загрузка, всего 3. У всех одинаково:
+Один файл - одна загрузка, всего 14, из папки `release` по подпапкам версий игры. У всех одинаково:
 
 - **Release type:** Release (CurseForge требует хотя бы один Release, иначе мод не попадёт в приложение).
 - **Changelog:** `publish/CHANGELOG_1.0.0.md`, формат Markdown. Без списка изменений файл не примут.
 - **Environment:** Client (если есть такое поле).
-- **Java:** 25 (если есть такое поле).
 
-| Файл из `release\26.3` | Display name | Game versions и загрузчики | Related projects |
-|---|---|---|---|
-| `stardust-fabric-1.0.0+26.3.jar` | `Stardust 1.0.0 (Fabric 26.3)` | `26.3`, Fabric, Quilt | Fabric API - Required Dependency, Mod Menu - Optional Dependency |
-| `stardust-neoforge-1.0.0+26.3.jar` | `Stardust 1.0.0 (NeoForge 26.3)` | `26.3`, NeoForge | нет |
-| `stardust-forge-1.0.0.jar` | `Stardust 1.0.0 (Forge 26.3)` | `26.3`, Forge | нет |
+Загружай от старых версий игры к новым, 26.3 - последней.
 
-- У Forge-файла в имени нет `+26.3` - так его называет сборка Forge. На сайте видно Display name, так что это не мешает.
-- Quilt запускает Fabric-моды как есть, поэтому у Fabric-файла отмечены оба загрузчика: CurseForge просит отмечать
+| Файл в `release` | Display name | Game versions и загрузчики | Java | Related projects |
+|---|---|---|---|---|
+| `1.20.1\stardust-fabric-1.0.0+1.20.1.jar` | `Stardust 1.0.0 (Fabric 1.20.1)` | `1.20.1`, Fabric, Quilt | 17 | Fabric API - Required, Mod Menu - Optional |
+| `1.20.1\stardust-forge-1.0.0+1.20.1.jar` | `Stardust 1.0.0 (Forge 1.20.1)` | `1.20.1`, Forge, NeoForge | 17 | нет |
+| `1.21.1\stardust-fabric-1.0.0+1.21.1.jar` | `Stardust 1.0.0 (Fabric 1.21.1)` | `1.21.1`, Fabric, Quilt | 21 | Fabric API - Required, Mod Menu - Optional |
+| `1.21.1\stardust-neoforge-1.0.0+1.21.1.jar` | `Stardust 1.0.0 (NeoForge 1.21.1)` | `1.21.1`, NeoForge | 21 | нет |
+| `1.21.1\stardust-forge-1.0.0+1.21.1.jar` | `Stardust 1.0.0 (Forge 1.21.1)` | `1.21.1`, Forge | 21 | нет |
+| `1.21.11\stardust-fabric-1.0.0+1.21.11.jar` | `Stardust 1.0.0 (Fabric 1.21.11)` | `1.21.11`, Fabric, Quilt | 21 | Fabric API - Required, Mod Menu - Optional |
+| `1.21.11\stardust-neoforge-1.0.0+1.21.11.jar` | `Stardust 1.0.0 (NeoForge 1.21.11)` | `1.21.11`, NeoForge | 21 | нет |
+| `1.21.11\stardust-forge-1.0.0+1.21.11.jar` | `Stardust 1.0.0 (Forge 1.21.11)` | `1.21.11`, Forge | 21 | нет |
+| `26.1.2\stardust-fabric-1.0.0+26.1.2.jar` | `Stardust 1.0.0 (Fabric 26.1.2)` | `26.1.2`, Fabric, Quilt | 25 | Fabric API - Required, Mod Menu - Optional |
+| `26.1.2\stardust-neoforge-1.0.0+26.1.2.jar` | `Stardust 1.0.0 (NeoForge 26.1.2)` | `26.1.2`, NeoForge | 25 | нет |
+| `26.1.2\stardust-forge-1.0.0+26.1.2.jar` | `Stardust 1.0.0 (Forge 26.1.2)` | `26.1.2`, Forge | 25 | нет |
+| `26.3\stardust-fabric-1.0.0+26.3.jar` | `Stardust 1.0.0 (Fabric 26.3)` | `26.3`, Fabric, Quilt | 25 | Fabric API - Required, Mod Menu - Optional |
+| `26.3\stardust-neoforge-1.0.0+26.3.jar` | `Stardust 1.0.0 (NeoForge 26.3)` | `26.3`, NeoForge | 25 | нет |
+| `26.3\stardust-forge-1.0.0+26.3.jar` | `Stardust 1.0.0 (Forge 26.3)` | `26.3`, Forge | 25 | нет |
+
+- Quilt запускает Fabric-моды как есть, поэтому у Fabric-файлов отмечены оба загрузчика: CurseForge просит отмечать
   все загрузчики, на которых мод работает.
-- Если 26.3 ещё нет в списке версий игры - значит, CurseForge её пока не добавил. Тогда подожди или выложи позже.
+- Для 1.20.1 отдельного файла NeoForge нет: NeoForge 1.20.1 запускает моды Forge, поэтому у Forge-файла 1.20.1
+  отмечены Forge и NeoForge.
+- Если какой-то версии игры ещё нет в списке - значит, CurseForge её пока не добавил. Тогда выложи этот файл позже.
 
 ## 6. Отправка
 

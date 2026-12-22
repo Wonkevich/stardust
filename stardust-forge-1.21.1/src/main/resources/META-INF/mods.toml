@@ -1,0 +1,27 @@
+modLoader = "javafml"
+loaderVersion = "[52,)"
+license = "LGPL-3.0-only"
+
+[[mods]]
+modId = "stardust"
+version = "1.0.0+1.21.1"
+displayName = "Stardust - Better Experience"
+logoFile = "assets/stardust/icon.png"
+authors = "Wonkevich"
+displayURL = "https://twitch.tv/wonkevich"
+displayTest = "IGNORE_ALL_VERSION"
+description = '''Makes experience feel alive. Picked up experience flies into your experience bar, which fills as each orb lands, with a rising melody and a burst on level up. Two looks: classic vanilla orbs or glowing comets with trails. Any color you like: vanilla, by value, a single color, a gradient or a rainbow, with a full color picker and hex codes, for the orbs, the bar and the level number. In the enchanting table and anvil spent levels fly into the item, Mending pulls experience into your gear, and on death it scatters from the bar. Client-side, works on any server. Settings: Mods - Stardust - Config, or /stardust. By Wonkevich.'''
+
+[[dependencies.stardust]]
+modId = "forge"
+mandatory = true
+versionRange = "[52.1.21,)"
+ordering = "NONE"
+side = "CLIENT"
+
+[[dependencies.stardust]]
+modId = "minecraft"
+mandatory = true
+versionRange = "[1.21.1]"
+ordering = "NONE"
+side = "CLIENT"

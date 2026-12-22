@@ -1,0 +1,24 @@
+{
+	"required": true,
+	"minVersion": "0.8",
+	"package": "dev.wonkevich.stardust.mixin",
+	"compatibilityLevel": "JAVA_21",
+	"client": [
+		"ClientPacketListenerMixin",
+		"ExperienceBarMixin",
+		"GuiMixin",
+		"ContainerScreenAccessor",
+		"ScreenMixin",
+		"DeathScreenMixin",
+		"RenderTypeInvoker",
+		"MinecraftTickMixin",
+		"EntityRenderersMixin",
+		"HudLayerMixin"
+	],
+	"injectors": {
+		"defaultRequire": 0
+	},
+	"overwrites": {
+		"requireAnnotations": true
+	}
+}

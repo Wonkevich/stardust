@@ -1,0 +1,52 @@
+plugins {
+	id 'java-library'
+	id 'net.neoforged.moddev.legacyforge' version '2.0.150'
+}
+
+version = project.mod_version
+group = 'dev.wonkevich.stardust'
+
+base {
+	archivesName = 'stardust-forge'
+}
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(17)
+
+legacyForge {
+	version = project.loader_version
+
+	runs {
+		client {
+			client()
+		}
+	}
+
+	mods {
+		stardust {
+			sourceSet(sourceSets.main)
+		}
+	}
+}
+
+// Forge 1.20.1 работает на «запутанных» именах: для миксинов нужна карта имён (refmap)
+mixin {
+	add sourceSets.main, 'stardust.refmap.json'
+	config 'stardust.mixins.json'
+}
+
+dependencies {
+	annotationProcessor 'org.spongepowered:mixin:0.8.5:processor'
+}
+
+processResources {
+	def props = [version: project.version]
+	inputs.properties props
+
+	filesMatching('META-INF/mods.toml') {
+		expand props
+	}
+}
+
+tasks.withType(JavaCompile).configureEach {
+	options.encoding = 'UTF-8'
+}

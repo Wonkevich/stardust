@@ -1,5 +1,6 @@
 # Prepares one Stardust port folder before its first build:
 #  - Forge 1.21.1+ ports carry only sources and forge.properties; the build files come from the official Forge MDK.
+#    Merged source sets are off: classes and resources sharing one folder left the release jar without classes.
 #  - A NeoForge port with loader_version=auto gets the newest NeoForge version for its prefix.
 param([Parameter(Mandatory = $true)][string]$Port)
 
@@ -59,6 +60,8 @@ if ((Test-Path $forgeProps) -and -not (Test-Path (Join-Path $Port 'build.gradle'
 			'mod_group_id' = 'dev.wonkevich.stardust'
 			'mod_authors' = 'Wonkevich'
 			'mod_description' = 'Experience flies into your experience bar - classic orbs or glowing comets, in any color.'
+			'net.minecraftforge.gradle.merge-source-sets' = 'false'
+			'org.gradle.configuration-cache' = 'false'
 		}
 		[IO.File]::AppendAllText((Join-Path $Port 'build.gradle'), "`r`napply from: 'stardust.gradle'`r`n", $utf8)
 	} finally {

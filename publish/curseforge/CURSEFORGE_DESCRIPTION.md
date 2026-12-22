@@ -101,11 +101,11 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 
 |  |  |
 |---|---|
-| Minecraft | 26.3 |
-| Loaders | Fabric, Quilt, NeoForge, Forge |
+| Minecraft | 26.3, 26.1.2, 1.21.11, 1.21.1, 1.20.1 |
+| Loaders | Fabric, Quilt, NeoForge, Forge (on 1.20.1 NeoForge runs the Forge file) |
 | Fabric, Quilt | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (Quilt: Quilted Fabric API). Optional: [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu) for the settings button |
 | NeoForge, Forge | Nothing else |
-| Java | 25 |
+| Java | 25 for 26.x, 21 for 1.21.x, 17 for 1.20.1 |
 | Side | Client only |
 
 ![Compatibility](IMAGES_URL/page/h_compat_en.png)
@@ -218,11 +218,11 @@ Open them with **Mod Menu → Stardust** (Fabric, Quilt), **Mods → Stardust �
 
 |  |  |
 |---|---|
-| Minecraft | 26.3 |
-| Загрузчики | Fabric, Quilt, NeoForge, Forge |
+| Minecraft | 26.3, 26.1.2, 1.21.11, 1.21.1, 1.20.1 |
+| Загрузчики | Fabric, Quilt, NeoForge, Forge (на 1.20.1 NeoForge запускает файл Forge) |
 | Fabric, Quilt | [Fabric API](https://www.curseforge.com/minecraft/mc-mods/fabric-api) (для Quilt - Quilted Fabric API). По желанию: [Mod Menu](https://www.curseforge.com/minecraft/mc-mods/modmenu) - кнопка настроек |
 | NeoForge, Forge | Больше ничего не нужно |
-| Java | 25 |
+| Java | 25 для 26.x, 21 для 1.21.x, 17 для 1.20.1 |
 | Сторона | Только клиент |
 
 ![Совместимость](IMAGES_URL/page/h_compat_ru.png)

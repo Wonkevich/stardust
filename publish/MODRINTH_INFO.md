@@ -8,7 +8,7 @@
 |---|---|
 | Name | `Stardust - Better Experience` |
 | URL (slug) | `stardust-better-experience` (короткое `stardust`, скорее всего, занято) |
-| Visibility | Public (или Unlisted, если сначала хочешь проверить страницу) |
+| Visibility | не Public, пока поддержка не ответит (см. раздел 3a) |
 | Summary | см. ниже |
 
 **Summary** (EN, 193 символов, лимит 256):
@@ -49,8 +49,9 @@ Picked up experience flies across your screen into the experience bar, which fil
 | AI-generated text | да - описание и список изменений |
 | AI-generated assets | да - иконка мода внутри jar и рисунки для CurseForge |
 
-Важно: проекты, которые «в основном или целиком» сделаны ИИ, Modrinth не показывает в открытом поиске - их можно
-выложить только как Unlisted (по ссылке). Решают модераторы. Если так и решат, проект останется доступным по ссылке.
+Важно: по правилам (https://modrinth.com/legal/rules, раздел 6) проект, который в основном или целиком сделан ИИ, нельзя
+выкладывать публично. Большая часть кода Stardust написана с помощью ИИ, поэтому до отправки спроси у поддержки Modrinth,
+допустят ли его. В вопросе скажи про долю ИИ прямо. Пока ответа нет, публикуй на GitHub и CurseForge.
 
 ## 4. Настройки проекта (Settings)
 
@@ -86,28 +87,42 @@ Picked up experience flies across your screen into the experience bar, which fil
 
 ## 7. Версии (Create a version)
 
-Сейчас готовы три файла под 26.3 (папка `release/26.3`). У всех одинаково:
+Всего 14 файлов из папки `release`, по подпапкам версий игры. Каждый файл - отдельная версия на Modrinth.
+У всех одинаково:
 
-- **Version name:** `Stardust 1.0.0 (<загрузчик> 26.3)`, например `Stardust 1.0.0 (Fabric 26.3)`.
+- **Version name:** `Stardust 1.0.0 (<загрузчик> <версия игры>)`, например `Stardust 1.0.0 (Fabric 1.21.1)`.
 - **Release channel:** Release.
 - **Environment:** Client-side only.
 - **Changelog:** `publish/CHANGELOG_1.0.0.md`.
 
-| Файл | Version number | Loaders | Game versions | Dependencies |
-|---|---|---|---|---|
-| `stardust-fabric-1.0.0+26.3.jar` | `1.0.0+26.3-fabric` | Fabric, Quilt | `26.3` | Fabric API - Required, Mod Menu - Optional |
-| `stardust-neoforge-1.0.0+26.3.jar` | `1.0.0+26.3-neoforge` | NeoForge | `26.3` | нет |
-| `stardust-forge-1.0.0.jar` | `1.0.0+26.3-forge` | Forge | `26.3` | нет |
+Загружай от старых версий игры к новым, 26.3 - последней: Modrinth показывает сверху то, что загружено последним.
 
-- Quilt запускает Fabric-версии как есть, поэтому у Fabric-файла отмечены оба загрузчика.
-- У Forge-файла в имени нет `+26.3` - так его называет сборка Forge, на работу это не влияет.
-- Остальные версии игры (26.1.2, 1.21.11, 1.21.1, 1.20.1) добавятся позже отдельными версиями. Тогда же надо будет
-  поправить строку `Minecraft` в разделе Requirements описания и строку версий в `CHANGELOG_1.0.0.md`.
+| Файл в `release` | Version number | Loaders | Game versions | Dependencies |
+|---|---|---|---|---|
+| `1.20.1\stardust-fabric-1.0.0+1.20.1.jar` | `1.0.0+1.20.1-fabric` | Fabric, Quilt | `1.20.1` | Fabric API - Required, Mod Menu - Optional |
+| `1.20.1\stardust-forge-1.0.0+1.20.1.jar` | `1.0.0+1.20.1-forge` | Forge, NeoForge | `1.20.1` | нет |
+| `1.21.1\stardust-fabric-1.0.0+1.21.1.jar` | `1.0.0+1.21.1-fabric` | Fabric, Quilt | `1.21.1` | Fabric API - Required, Mod Menu - Optional |
+| `1.21.1\stardust-neoforge-1.0.0+1.21.1.jar` | `1.0.0+1.21.1-neoforge` | NeoForge | `1.21.1` | нет |
+| `1.21.1\stardust-forge-1.0.0+1.21.1.jar` | `1.0.0+1.21.1-forge` | Forge | `1.21.1` | нет |
+| `1.21.11\stardust-fabric-1.0.0+1.21.11.jar` | `1.0.0+1.21.11-fabric` | Fabric, Quilt | `1.21.11` | Fabric API - Required, Mod Menu - Optional |
+| `1.21.11\stardust-neoforge-1.0.0+1.21.11.jar` | `1.0.0+1.21.11-neoforge` | NeoForge | `1.21.11` | нет |
+| `1.21.11\stardust-forge-1.0.0+1.21.11.jar` | `1.0.0+1.21.11-forge` | Forge | `1.21.11` | нет |
+| `26.1.2\stardust-fabric-1.0.0+26.1.2.jar` | `1.0.0+26.1.2-fabric` | Fabric, Quilt | `26.1.2` | Fabric API - Required, Mod Menu - Optional |
+| `26.1.2\stardust-neoforge-1.0.0+26.1.2.jar` | `1.0.0+26.1.2-neoforge` | NeoForge | `26.1.2` | нет |
+| `26.1.2\stardust-forge-1.0.0+26.1.2.jar` | `1.0.0+26.1.2-forge` | Forge | `26.1.2` | нет |
+| `26.3\stardust-fabric-1.0.0+26.3.jar` | `1.0.0+26.3-fabric` | Fabric, Quilt | `26.3` | Fabric API - Required, Mod Menu - Optional |
+| `26.3\stardust-neoforge-1.0.0+26.3.jar` | `1.0.0+26.3-neoforge` | NeoForge | `26.3` | нет |
+| `26.3\stardust-forge-1.0.0+26.3.jar` | `1.0.0+26.3-forge` | Forge | `26.3` | нет |
+
+- Quilt запускает Fabric-файлы как есть, поэтому у Fabric-файлов отмечены оба загрузчика.
+- Для 1.20.1 отдельного файла NeoForge нет: NeoForge 1.20.1 запускает моды Forge, поэтому у Forge-файла 1.20.1
+  отмечены Forge и NeoForge.
+- Если Modrinth сам предложит загрузчики и версии по файлу - проверь, что они совпадают с таблицей.
 
 ## 8. Перед отправкой на модерацию
 
-- Собрать свежие jar: `build-26.3.bat` (файлы окажутся в `release/26.3`).
-- Проверить хотя бы по одной версии каждого загрузчика по списку из `BUILD.md`.
+- Собрать свежие jar: `build-all.bat` (файлы окажутся в `release`, по версиям игры).
+- Проверить каждый файл в игре: зайти в мир, `/stardust test 20`, `/stardust style comets`, `/kill`.
 - Зайти в мир, проверить `/stardust test` и подбор опыта с моба.
 - Проверить, что в Mod Menu (Fabric) и в списке модов (NeoForge, Forge) у мода иконка и открываются настройки.
 - Заполнить галерею своими скриншотами и гифками из игры.

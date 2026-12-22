@@ -9,7 +9,7 @@
 - Experience picked up by other players flies to them and fades.
 - Shorter tails far away and on farms, at most 48 orbs flying to the bar at once.
 - Settings: `/stardust`, Mod Menu on Fabric and Quilt, the mods list on NeoForge and Forge. `/stardust test` to see it without mobs.
-- Minecraft 26.3 on Fabric, Quilt, NeoForge and Forge.
+- Minecraft 26.3, 26.1.2, 1.21.11, 1.21.1 and 1.20.1 on Fabric, Quilt, NeoForge and Forge (on 1.20.1 NeoForge runs the Forge file).
 - English and Russian translations.
 
 ---
@@ -25,5 +25,5 @@
 - Опыт, подобранный другими игроками, долетает до них и гаснет.
 - Вдали и на фермах хвосты короче, в полоску одновременно летит не больше 48 шариков.
 - Настройки: `/stardust`, Mod Menu на Fabric и Quilt, список модов на NeoForge и Forge. `/stardust test` - посмотреть без мобов.
-- Minecraft 26.3 на Fabric, Quilt, NeoForge и Forge.
+- Minecraft 26.3, 26.1.2, 1.21.11, 1.21.1 и 1.20.1 на Fabric, Quilt, NeoForge и Forge (на 1.20.1 NeoForge запускает файл Forge).
 - Английский и русский языки.

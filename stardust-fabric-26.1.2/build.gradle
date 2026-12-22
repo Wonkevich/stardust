@@ -59,14 +59,3 @@ java {
 	sourceCompatibility = JavaVersion.VERSION_25
 	targetCompatibility = JavaVersion.VERSION_25
 }
-
-jar {
-	def projectName = project.name
-	inputs.property "projectName", projectName
-
-	// Лицензия (LGPL-3.0) и текст GPL-3.0, на который она опирается - из корня проекта
-	from("../LICENSE", "../COPYING") {
-		rename { "${it}_$projectName" }
-	}
-}
-

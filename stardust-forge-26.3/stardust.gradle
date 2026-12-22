@@ -1,4 +1,6 @@
-// Дополнения Stardust к сборке из MDK Forge: имя файла и миксины. Лицензия лежит в ресурсах мода.
+// Дополнения Stardust к сборке из MDK Forge: версия и имя файла, миксины. Лицензия лежит в ресурсах мода.
+version = mod_version
+
 base {
 	archivesName = 'stardust-forge'
 }
